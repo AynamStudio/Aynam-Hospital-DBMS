@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b1f3b;
+  --color-ink-soft: #3d4466;
+  --color-muted: #6b7394;
+  --color-line: #e6e8f2;
+  --color-line-strong: #d5d8e8;
+  --color-paper: #f4f6fb;
+  --color-brand: #6d58e6;
+  --color-brand-dark: #5644c9;
+  --color-brand-soft: #f0edff;
+  --color-navy: #1b1f3b;
+  --font-sans: "Segoe UI", Inter, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(27 31 59 / 0.04), 0 8px 24px rgb(27 31 59 / 0.04);
+}
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body { @apply bg-paper font-sans text-sm text-ink antialiased tabular-nums; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { @apply cursor-pointer; }
+  a { @apply text-inherit no-underline; }
+  img { max-width: 100%; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="search"]),
+  select,
+  textarea {
+    @apply min-h-10 rounded-[10px] border border-line-strong bg-white px-3 font-normal text-ink;
+  }
+  input[type="checkbox"], input[type="radio"] { @apply h-4 w-4 accent-brand; }
+  input:focus, select:focus, textarea:focus { @apply border-brand outline-2 outline-[#d9d3ff]; }
+}
+
+@keyframes celebrate-in {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes celebrate-mark {
+  0% { transform: scale(0.4); }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.celebrate-card { animation: celebrate-in 180ms ease-out; }
+.celebrate-mark { animation: celebrate-mark 320ms ease-out; }
+@keyframes scan-line {
+  0% { top: 8%; }
+  50% { top: 88%; }
+  100% { top: 8%; }
+}
+.scan-line { animation: scan-line 1.4s ease-in-out infinite; }
+
