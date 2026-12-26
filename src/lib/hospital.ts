@@ -8,7 +8,7 @@ import { pruneBackups, readBackupArchive, startBackupSchedule, writeBackupArchiv
 import masters from "./masters.json";
 import { ensureWebsite, followUpMessage, followUpRows, limitedPublic, listPublicAvailability, listPublicDoctors, processMessageJobs, recordPublicView, STATUSES, submitContact, submitEnquiry, websiteHealth, type WebsiteStore } from "./public-site";
 import { openwaHealth, openwaPublicSettings, openwaQr, openwaSessionAction, safeOpenwaBase, safeOpenwaSession, sendOpenwaDocument, sendOpenwaText } from "./openwa";
-import { checkHospitalLogo, pngToIco } from "./logo-check";
+import { checkHospitalLogo } from "./logo-check";
 import { logoPng, mailStatus, plainHospitalMail, renderHospitalMail, sendHospitalMail } from "./mail";
 import { buildPrescriptionPdf, buildReceiptPdf, receiptMessage } from "./pdf-docs";
 import { enqueueVisitMessages, ensureVisitJobs, invoiceMessageNote, kolkataDate, kolkataTime, mailBody, prescriptionText, queueView, receiptText, thankYouText } from "./visit-messages";
@@ -3257,14 +3257,15 @@ export async function handleHospital(request: Request, parts: string[]) {
       const file = join(publicDir, extra);
       if (existsSync(file)) rmSync(file, { force: true });
     }
-    if (checked.format === "png") {
-      const ico = pngToIco(bytes);
-      if (ico) writeFileSync(join(publicDir, "aipf.ico"), ico);
-    }
     state.branding.has_logo = true;
     state.branding.logo_file = logoFile;
     state.branding.logo_updated_at = Date.now();
     await save(state);
+    const installDir = join(process.cwd(), "..");
+    const refresh = join(installDir, "refresh-hospital-icon.mjs");
+    if (existsSync(refresh) && existsSync(join(installDir, "hms-config.json"))) {
+      spawn(process.execPath, [refresh, "--install", installDir], { cwd: installDir, detached: true, stdio: "ignore", windowsHide: true }).unref();
+    }
     return ok(state.branding);
   }
 
